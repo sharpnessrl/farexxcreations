@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Получить ключ — farexxcreations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0a08;
+            --bg-soft: #1a1310;
+            --text: #f2ece6;
+            --muted: #b8a89c;
+            --card: rgba(255,255,255,0.035);
+            --border: rgba(255,255,255,0.08);
+            --grad-1: #8b5a2b;
+            --grad-2: #c98a4b;
+            --grad-3: #5c3a1e;
+            --accent: #c98a4b;
+            --shadow: 0 20px 60px rgba(0,0,0,0.55);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .5;
+            animation: float 18s ease-in-out infinite;
+        }
+        .orb.a { width: 400px; height: 400px; background: var(--grad-1); top: -100px; left: -100px; }
+        .orb.b { width: 350px; height: 350px; background: var(--grad-2); bottom: -100px; right: -100px; animation-delay: -5s; }
+        @keyframes float {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50% { transform: translate(30px,30px) scale(1.1); }
+        }
+
+        .box {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 28px;
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            animation: fadeUp 0.8s cubic-bezier(.2,.9,.3,1.2) both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -.02em;
+            margin-bottom: 12px;
+            background: linear-gradient(100deg, var(--grad-1), var(--grad-2), var(--grad-3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        p {
+            color: var(--muted);
+            font-weight: 300;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        a:hover { color: #ffb86c; }
+
+        button {
+            position: relative;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fff;
+            background: linear-gradient(110deg, var(--grad-1), var(--grad-2) 55%, var(--grad-3));
+            background-size: 220% auto;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            box-shadow: 0 10px 30px -10px var(--grad-1);
+            transition: transform 0.3s cubic-bezier(.2,.9,.3,1.2), box-shadow 0.3s, background-position 0.6s;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            background-position: 100% center;
+            box-shadow: 0 15px 40px -10px var(--grad-2);
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -80%;
+            width: 60%; height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
+            transform: skewX(-20deg);
+            animation: sheen 3.5s ease-in-out infinite;
+        }
+        @keyframes sheen {
+            0%, 55% { left: -80%; }
+            80%, 100% { left: 130%; }
+        }
+
+        .key {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            background: var(--bg-soft);
+            word-break: break-all;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="bg-orbs">
+    <div class="orb a"></div>
+    <div class="orb b"></div>
+</div>
+
+<div class="box">
+    <div id="step1">
+        <h1>🔐 Получить ключ</h1>
+        <p>Чтобы получить ключ, подпишись на мой Telegram-канал:</p>
+        <p><a href="https://t.me/kensaknfan" target="_blank">👉 @kensaknfan</a></p>
+        <button onclick="verify()">✅ Я подписался</button>
+    </div>
+
+    <div id="step2" class="hidden">
+        <h1>🎉 Готово!</h1>
+        <p>Твой одноразовый ключ:</p>
+        <div class="key" id="keyDisplay">...</div>
+        <p style="font-size:0.75rem; opacity:0.7;">Скопируй его и введи в скрипте. Ключ одноразовый!</p>
+        <button onclick="location.href='/'">Вернуться на сайт</button>
+    </div>
+</div>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDqydkddRva_xSC17KdMaWaFQdLnuWCxJg",
+  authDomain: "farexx-keys.firebaseapp.com",
+  projectId: "farexx-keys",
+  storageBucket: "farexx-keys.firebasestorage.app",
+  messagingSenderId: "1089865874213",
+  appId: "1:1089865874213:web:f38891778af4ff1e1c78cc",
+  measurementId: "G-DWSGZ7P75H"
+};
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+
+  function generateKey() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let key = '';
+    for (let i = 0; i < 8; i++) key += chars.charAt(Math.floor(Math.random() * chars.length));
+    return key;
+  }
+
+  window.verify = async function() {
+    const newKey = generateKey();
+    try {
+      await setDoc(doc(db, "keys", newKey), {
+        status: "active",
+        createdAt: new Date()
+      });
+      document.getElementById('keyDisplay').innerText = newKey;
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+    } catch (e) {
+      alert("Ошибка базы. Проверь правила Firestore.");
+      console.error(e);
+    }
+  }
+</script>
+
+</body>
+</html>
