@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>уютный домик farexx</title>
+<title>farexxcreations — скрипты и соцсети</title>
+<meta name="description" content="Скрипты, лайфхаки и личная жизнь. Переходи в мой Telegram-канал!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -21,7 +22,7 @@
     --grad-3: #5c3a1e;
     --accent: #c98a4b;
     --shadow: 0 20px 60px rgba(0,0,0,0.55);
-    --icon-filter: invert(1) brightness(2); /* Делает черные иконки белыми */
+    --icon-filter: invert(1) brightness(2);
   }
   /* ——— СВЕТЛАЯ: фиолетовый + розовый + белый ——— */
   [data-theme="light"] {
@@ -36,7 +37,7 @@
     --grad-3: #c084fc;
     --accent: #ff4fa3;
     --shadow: 0 20px 50px rgba(120,60,180,0.15);
-    --icon-filter: invert(0); /* Оставляет иконки черными */
+    --icon-filter: invert(0);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -51,6 +52,7 @@
     transition: background .5s ease, color .5s ease;
   }
 
+  /* ——— фоновые пятна ——— */
   .bg-orbs {
     position: fixed;
     inset: 0;
@@ -75,6 +77,7 @@
     66%      { transform: translate(-30px,30px) scale(.94); }
   }
 
+  /* ——— хедер ——— */
   header {
     position: sticky;
     top: 0;
@@ -122,8 +125,9 @@
     padding: 0 clamp(16px, 5vw, 40px);
   }
 
+  /* ——— hero ——— */
   .hero {
-    min-height: 88vh;
+    min-height: 85vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -183,6 +187,7 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
+  /* ——— CTA ——— */
   .cta {
     position: relative;
     display: inline-flex;
@@ -225,6 +230,53 @@
     80%, 100% { left: 130%; }
   }
 
+  /* ——— Секции ——— */
+  section { padding: clamp(64px, 10vw, 100px) 0; }
+  
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: -.03em;
+    margin-bottom: 30px;
+  }
+
+  /* ——— Блок ОБО МНЕ ——— */
+  .about-card {
+    padding: clamp(32px, 5vw, 56px);
+    border-radius: 28px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .about-card.in { opacity: 1; transform: translateY(0); }
+  
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--grad-2) 20%, transparent), transparent 70%);
+    transform: translate(30%, -30%);
+    pointer-events: none;
+  }
+
+  .about-text p {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  /* ——— СОЦСЕТИ ——— */
   .socials {
     text-align: center;
     padding: clamp(48px, 8vw, 80px) 32px;
@@ -280,6 +332,7 @@
   .social-link img { width: 30px; height: 30px; object-fit: contain; filter: var(--icon-filter); transition: transform .35s; }
   .social-link:hover svg, .social-link:hover img { transform: scale(1.15) rotate(-6deg); }
 
+  /* ——— футер ——— */
   footer {
     text-align: center;
     padding: 44px 20px 56px;
@@ -288,7 +341,6 @@
     font-size: .85rem;
     font-weight: 300;
   }
-  footer .heart { color: var(--accent); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -296,7 +348,7 @@
       animation-iteration-count: 1 !important;
       transition-duration: .001ms !important;
     }
-    .social-link { opacity: 1; transform: none; }
+    .social-link, .about-card { opacity: 1; transform: none; }
   }
 
   @media (max-width: 560px) {
@@ -320,10 +372,11 @@
 
 <main class="wrap">
 
+  <!-- HERO -->
   <section class="hero">
     <span class="badge"><span class="dot"></span>Скрипты · без воды</span>
     <h1>Скрипты<br>и <span class="grad">мои соцсети</span></h1>
-    <p>12 летний школьник позорник, бездарь</p>
+    <p>12 летний школьник позорник, бездарь</p> <!-- Оставил твой текст, как ты просил -->
 
     <a class="cta" href="https://t.me/kensaknfan" target="_blank" rel="noopener noreferrer">
       Мой тгк
@@ -331,6 +384,19 @@
     </a>
   </section>
 
+  <!-- ОБО МНЕ -->
+  <section id="about">
+    <h2 class="section-title">Обо мне</h2>
+    <div class="about-card">
+      <div class="about-text">
+        <p>Привет! Я увлекаюсь программированием и скриптами. Здесь я собираю свои проекты, разбираюсь в коде и иногда делюсь тем, что происходит в жизни.</p>
+        <p>Мне <strong>12 лет</strong>, и я только начинаю свой путь в IT. Да, я называю себя школьником-позорником, но это скорее самоирония. Я учусь, пишу скрипты, ломаю и чиню их.</p>
+        <p>В моем Telegram-канале я выкладываю <strong>готовые решения, разборы и личные мысли</strong>. Если тебе интересно наблюдать за моим прогрессом или ты тоже любишь копаться в коде — подписывайся!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СОЦСЕТИ -->
   <section id="socials" aria-labelledby="socials-title">
     <div class="socials">
       <h2 id="socials-title">Мои соцсети</h2>
@@ -349,7 +415,7 @@
           Telegram
         </a>
         
-        <!-- MAX (твоя картинка) -->
+        <!-- MAX -->
         <a class="social-link" href="https://max.ru/u/f9LHodD0cOKsOGsT5khrn_tx4_gI-LOK_aoHc2GKsPURTv9aJvi7_4l1Lk8" target="_blank" rel="noopener noreferrer">
           <img src="https://raw.githubusercontent.com/sharpnessrl/sharpness-creations/main/MAX_ICON.png" alt="MAX">
           MAX
@@ -361,7 +427,7 @@
           GitHub
         </a>
         
-        <!-- Roblox (твоя картинка) -->
+        <!-- Roblox -->
         <a class="social-link" href="https://www.roblox.com/users/profile?username=Yuk1ime" target="_blank" rel="noopener noreferrer">
           <img src="https://raw.githubusercontent.com/sharpnessrl/sharpness-creations/main/roblox.png" alt="Roblox">
           Roblox
@@ -371,6 +437,10 @@
   </section>
 
 </main>
+
+<footer>
+  <p>© 2026 farexxcreations</p>
+</footer>
 
 <script>
   const root = document.documentElement;
@@ -391,6 +461,7 @@
     applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
+  // Анимация появления при скролле
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
@@ -401,7 +472,7 @@
     });
   }, { threshold: 0.15 });
 
-  document.querySelectorAll('.social-link').forEach(el => io.observe(el));
+  document.querySelectorAll('.social-link, .about-card').forEach(el => io.observe(el));
 </script>
 
 </body>
