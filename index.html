@@ -166,12 +166,12 @@
     animation: fadeUp .9s .1s ease both;
   }
   h1 .grad {
-    background: linear-gradient(100deg, var(--grad-1) 10%, var(--grad-2) 50%, var(--grad-3) 90%);
+    background: linear-gradient(90deg, var(--grad-1), var(--grad-2), var(--grad-3), var(--grad-2), var(--grad-1));
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: shine 8s linear infinite;
+    animation: shine 6s linear infinite;
   }
   .hero p {
     max-width: 560px;
@@ -230,9 +230,71 @@
     80%, 100% { left: 130%; }
   }
 
+  /* ——— Кнопка MAX (под ТГК) ——— */
+  .cta-max {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 14px 30px;
+    border-radius: 14px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(110deg, #5D3AFA, #1F6FFF);
+    box-shadow: 0 12px 30px -10px #5D3AFA;
+    transition: transform .3s cubic-bezier(.2,.9,.3,1.2), box-shadow .3s;
+    animation: fadeUp .9s .5s ease both;
+  }
+  .cta-max:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 18px 40px -12px #1F6FFF;
+  }
+  .cta-max:active { transform: translateY(-1px) scale(.99); }
+
+  /* ——— Навигация под кнопкой ——— */
+  .nav-menu-hero {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(201, 138, 75, 0.2);
+  }
+
+  .nav-link.active {
+    background: linear-gradient(110deg, var(--grad-1), var(--grad-2));
+    color: #fff;
+    border-color: transparent;
+    font-weight: 600;
+    box-shadow: 0 8px 20px -8px var(--grad-1);
+  }
+
   /* ——— Секции ——— */
   section { padding: clamp(64px, 10vw, 100px) 0; }
-  
+
   .section-title {
     font-family: 'Unbounded', sans-serif;
     font-weight: 600;
@@ -256,7 +318,7 @@
     transition: opacity .6s ease, transform .6s ease;
   }
   .about-card.in { opacity: 1; transform: translateY(0); }
-  
+
   .about-card::before {
     content: '';
     position: absolute;
@@ -332,7 +394,6 @@
   .social-link img { width: 30px; height: 30px; object-fit: contain; filter: var(--icon-filter); transition: transform .35s; }
   .social-link:hover svg, .social-link:hover img { transform: scale(1.15) rotate(-6deg); }
 
-  /* ——— футер ——— */
   footer {
     text-align: center;
     padding: 44px 20px 56px;
@@ -354,21 +415,12 @@
   @media (max-width: 560px) {
     .hero { min-height: 78vh; }
     .cta { width: 100%; justify-content: center; padding: 16px 24px; }
+    .cta-max { width: 100%; justify-content: center; padding: 14px 20px; }
+    .nav-menu-hero { gap: 8px; margin-top: 24px; width: 100%; justify-content: space-between; flex-wrap: wrap; }
+    .nav-link { font-size: 0.85rem; padding: 8px 16px; flex: 1 1 40%; }
+    header { padding: 12px 16px; }
   }
 </style>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115005081', 'ym');
-
-    ym(115005081, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115005081" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -385,16 +437,29 @@
 
 <main class="wrap">
 
-  <!-- HERO -->
-  <section class="hero">
-    <span class="badge"><span class="dot"></span>Скрипты · фигня</span>
+  <!-- HERO (Главная) -->
+  <section id="hero" class="hero">
+    <span class="badge"><span class="dot"></span>Скрипты · без воды</span>
     <h1>Скрипты<br>и прочая <span class="grad">дребедень</span></h1>
-    <p>12 летний бездарь</p> <!-- Оставил твой текст, как ты просил -->
+    <p>12 летний бездарь</p>
 
     <a class="cta" href="https://t.me/kensaknfan" target="_blank" rel="noopener noreferrer">
       Мой тгк
       <span class="arrow">→</span>
     </a>
+
+    <!-- Кнопка MAX прямо под ТГК -->
+    <a class="cta-max" href="https://max.ru/join/H7d9qPfukuJiTbj6xpZZvnen2NvVKM0M11FciWEz91s" target="_blank" rel="noopener noreferrer">
+      Мой MAX
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- Навигация -->
+    <nav class="nav-menu-hero">
+      <a href="#hero" class="nav-link active">Главная</a>
+      <a href="#about" class="nav-link">Обо мне</a>
+      <a href="#socials" class="nav-link">Соцсети</a>
+    </nav>
   </section>
 
   <!-- ОБО МНЕ -->
@@ -403,8 +468,8 @@
     <div class="about-card">
       <div class="about-text">
         <p>охае</p>
-        <p>Я Рома, мне <strong>12 лет</strong>, и я люблю ванять. Я учусь, и пишу скрипты <s>с клодом</s></p>
-        <p>В моем Telegram-канале я выкладываю видео и всякую фигню. Если интересно посмотреть - заходи</p>
+        <p>Я Рома, мне <strong>12 лет</strong>. Учусь в 6 математическом классе. Люблю вайбкод, но сейчас учусь писать скрипты самому, без помощников.</p>
+        <p>В моем Telegram-канале я выкладываю свои проекты, скрипты и всякую фигню. Если тебе интересно — заходи!</p>
       </div>
     </div>
   </section>
@@ -413,7 +478,6 @@
   <section id="socials" aria-labelledby="socials-title">
     <div class="socials">
       <h2 id="socials-title">Мои соцсети</h2>
-      <p>Мессенджеры</p>
 
       <div class="social-grid">
         <!-- TikTok -->
@@ -429,7 +493,7 @@
         </a>
         
         <!-- MAX -->
-        <a class="social-link" href="https://max.ru/u/f9LHodD0cOKsOGsT5khrn_tx4_gI-LOK_aoHc2GKsPURTv9aJvi7_4l1Lk8" target="_blank" rel="noopener noreferrer">
+        <a class="social-link" href="https://max.ru/join/H7d9qPfukuJiTbj6xpZZvnen2NvVKM0M11FciWEz91s" target="_blank" rel="noopener noreferrer">
           <img src="https://raw.githubusercontent.com/sharpnessrl/sharpness-creations/main/MAX_ICON.png" alt="MAX">
           MAX
         </a>
@@ -450,6 +514,9 @@
   </section>
 
 </main>
+
+<footer></footer>
+
 <script>
   const root = document.documentElement;
   const toggle = document.getElementById('themeToggle');
