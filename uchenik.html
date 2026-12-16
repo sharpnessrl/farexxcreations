@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мем 6-7 — Векторная анимация</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #1e1e2e;
+      font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f4e8d1;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Таймлайн всей сцены: цикл 12 секунд */
+    
+    /* 1. Появление ответа 67 на доске */
+    .chalk-67 {
+      opacity: 0;
+      animation: show67 12s infinite;
+    }
+    @keyframes show67 {
+      0%, 5% { opacity: 0; }
+      10%, 100% { opacity: 1; }
+    }
+
+    /* 2. Движение учительницы: подходит, спотыкается от подножки, падает, встаёт, проваливается */
+    .teacher {
+      animation: teacherMove 12s infinite ease-in-out;
+      transform-origin: 650px 360px;
+    }
+    @keyframes teacherMove {
+      0%, 12% { transform: translate(0px, 0px) rotate(0deg); }
+      25% { transform: translate(-180px, 0px) rotate(0deg); } /* Подходит к ученику */
+      30% { transform: translate(-220px, -15px) rotate(-15deg); } /* Спотыкается */
+      36%, 48% { transform: translate(-240px, 45px) rotate(-85deg); } /* Лежит на полу */
+      55%, 82% { transform: translate(-240px, 0px) rotate(0deg); } /* Встаёт */
+      88% { transform: translate(-240px, -10px) rotate(0deg); } /* Замирает перед падением */
+      100% { transform: translate(-240px, 350px) rotate(25deg); } /* Проваливается */
+    }
+
+    /* 3. Нога ученика (подножка) */
+    .trip-leg {
+      transform-origin: 350px 330px;
+      animation: tripAnim 12s infinite;
+    }
+    @keyframes tripAnim {
+      0%, 22% { transform: rotate(0deg); }
+      26%, 35% { transform: rotate(-45deg); } /* Выставляет ногу */
+      40%, 100% { transform: rotate(0deg); }
+    }
+
+    /* 4. Облачко текста учительницы: "Патрик, капусточка" */
+    .speech-teacher {
+      opacity: 0;
+      animation: speechT 12s infinite;
+    }
+    @keyframes speechT {
+      0%, 56% { opacity: 0; transform: scale(0.8); }
+      60%, 72% { opacity: 1; transform: scale(1); }
+      75%, 100% { opacity: 0; }
+    }
+
+    /* 5. Жест 6-7 руками ученика (покачивание ладонями) */
+    .hand-left {
+      animation: gestureLeft 12s infinite;
+    }
+    .hand-right {
+      animation: gestureRight 12s infinite;
+    }
+    @keyframes gestureLeft {
+      0%, 10%, 15%, 72%, 76%, 80%, 84% { transform: translateY(0px); }
+      12%, 74%, 78%, 82% { transform: translateY(-15px); }
+    }
+    @keyframes gestureRight {
+      0%, 10%, 15%, 72%, 76%, 80%, 84% { transform: translateY(-15px); }
+      12%, 74%, 78%, 82% { transform: translateY(0px); }
+    }
+
+    /* 6. Облачко текста ученика: "6-7!" */
+    .speech-student {
+      opacity: 0;
+      animation: speechS 12s infinite;
+    }
+    @keyframes speechS {
+      0%, 9% { opacity: 0; }
+      10%, 16% { opacity: 1; }
+      17%, 71% { opacity: 0; }
+      72%, 83% { opacity: 1; }
+      84%, 100% { opacity: 0; }
+    }
+
+    /* 7. Провал ученика в конце */
+    .student {
+      animation: studentFall 12s infinite ease-in;
+    }
+    @keyframes studentFall {
+      0%, 88% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(350px) rotate(-20deg); }
+    }
+
+    /* 8. Провал пола (раскрываются створки) */
+    .floor-left {
+      transform-origin: 200px 360px;
+      animation: floorBreakL 12s infinite;
+    }
+    .floor-right {
+      transform-origin: 550px 360px;
+      animation: floorBreakR 12s infinite;
+    }
+    @keyframes floorBreakL {
+      0%, 85% { transform: rotate(0deg); }
+      90%, 100% { transform: rotate(75deg); }
+    }
+    @keyframes floorBreakR {
+      0%, 85% { transform: rotate(0deg); }
+      90%, 100% { transform: rotate(-75deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <svg viewBox="0 0 800 450" xmlns="http://w3.org">
+    <!-- Фон класса -->
+    <rect width="800" height="360" fill="#f5ecd8"/>
+    <!-- Черная дыра под полом -->
+    <rect x="200" y="360" width="350" height="90" fill="#111118"/>
+
+    <!-- Школьная доска -->
+    <rect x="120" y="50" width="420" height="200" rx="8" fill="#2d5a43" stroke="#8b5a2b" stroke-width="12"/>
+    <!-- Мел и тряпка -->
+    <rect x="150" y="242" width="30" height="6" fill="#ffffff"/>
+    <rect x="460" y="238" width="45" height="10" rx="2" fill="#d9534f"/>
+
+    <!-- Пример на доске -->
+    <text x="160" y="130" fill="#ffffff" font-size="38" font-weight="bold">14 + 88 =</text>
+    <text x="345" y="130" fill="#ffeb3b" font-size="42" font-weight="bold" class="chalk-67">67</text>
+
+    <!-- Пол (статичные края и проваливающийся центр) -->
+    <rect x="0" y="360" width="200" height="90" fill="#c28e5c" stroke="#8b5a2b" stroke-width="3"/>
+    <rect x="550" y="360" width="250" height="90" fill="#c28e5c" stroke="#8b5a2b" stroke-width="3"/>
+    
+    <!-- Проваливающиеся половинки пола -->
+    <rect x="200" y="360" width="175" height="20" fill="#a67344" stroke="#5c3a1b" stroke-width="2" class="floor-left"/>
+    <rect x="375" y="360" width="175" height="20" fill="#a67344" stroke="#5c3a1b" stroke-width="2" class="floor-right"/>
+
+    <!-- УЧЕНИК (Патрик) -->
+    <g class="student">
+      <!-- Ноги -->
+      <line x1="330" y1="310" x2="325" y2="360" stroke="#2c3e50" stroke-width="8" stroke-linecap="round"/>
+      <!-- Нога для подножки -->
+      <line x1="350" y1="310" x2="355" y2="360" stroke="#2c3e50" stroke-width="8" stroke-linecap="round" class="trip-leg"/>
+      <!-- Туловище (худи) -->
+      <rect x="315" y="235" width="50" height="80" rx="15" fill="#3498db"/>
+      <!-- Голова -->
+      <circle cx="340" cy="205" r="24" fill="#ffdbac"/>
+      <!-- Волосы -->
+      <path d="M316 200 Q340 165 364 200 Z" fill="#e67e22"/>
+      <!-- Глаза и улыбка -->
+      <circle cx="333" cy="202" r="3" fill="#000"/>
+      <circle cx="348" cy="202" r="3" fill="#000"/>
+      <path d="M332 213 Q340 220 348 213" stroke="#000" stroke-width="2" fill="none"/>
+      
+      <!-- Руки для жеста 6-7 -->
+      <g class="hand-left">
+        <path d="M315 250 L285 270 L305 275" stroke="#3498db" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="308" cy="275" rx="9" ry="4" fill="#ffdbac"/>
+      </g>
+      <g class="hand-right">
+        <path d="M365 250 L395 270 L375 275" stroke="#3498db" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="372" cy="275" rx="9" ry="4" fill="#ffdbac"/>
+      </g>
+
+      <!-- Облачко речи ученика -->
+      <g class="speech-student">
+        <rect x="270" y="120" width="90" height="40" rx="15" fill="#ffffff" stroke="#333" stroke-width="2"/>
+        <polygon points="320,160 330,175 338,160" fill="#ffffff" stroke="#333" stroke-width="2"/>
+        <text x="315" y="146" text-anchor="middle" font-size="20" font-weight="bold" fill="#e74c3c">6-7! 🤲</text>
+      </g>
+    </g>
+
+    <!-- УЧИТЕЛЬНИЦА -->
+    <g class="teacher">
+      <!-- Ноги -->
+      <line x1="640" y1="310" x2="640" y2="360" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+      <line x1="660" y1="310" x2="660" y2="360" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+      <!-- Юбка и пиджак -->
+      <polygon points="630,275 670,275 678,320 622,320" fill="#34495e"/>
+      <rect x="630" y="225" width="40" height="55" rx="10" fill="#9b59b6"/>
+      <!-- Голова и пучок волос -->
+      <circle cx="650" cy="172" r="12" fill="#7f8c8d"/>
+      <circle cx="650" cy="198" r="22" fill="#ffdbac"/>
+      <!-- Очки -->
+      <circle cx="642" cy="196" r="6" fill="none" stroke="#000" stroke-width="2"/>
+      <circle cx="656" cy="196" r="6" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="648" y1="196" x2="650" y2="196" stroke="#000" stroke-width="2"/>
+      <!-- Строгий рот -->
+      <line x1="643" y1="208" x2="655" y2="208" stroke="#000" stroke-width="2"/>
+      <!-- Руки и указка -->
+      <line x1="630" y1="240" x2="600" y2="265" stroke="#9b59b6" stroke-width="7" stroke-linecap="round"/>
+      <line x1="600" y1="265" x2="555" y2="230" stroke="#d35400" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Облачко речи учительницы -->
+      <g class="speech-teacher">
+        <rect x="520" y="105" width="220" height="45" rx="15" fill="#ffffff" stroke="#333" stroke-width="2"/>
+        <polygon points="630,150 640,168 648,150" fill="#ffffff" stroke="#333" stroke-width="2"/>
+        <text x="630" y="133" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Патрик, капусточка!</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>
